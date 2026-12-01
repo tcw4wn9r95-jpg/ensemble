@@ -8,6 +8,7 @@ A mobile web app (installable on iPhone) to prepare for the Luxembourg
 - **Flashcards** for each module
 - **Practice quizzes** with an explanation after every answer: by module, by lesson, mistakes only, unseen questions, true/false
 - **Full mock exam**: 40 questions, 60-minute timer, flagging, question grid, pass mark 28/40, and a detailed review
+- **Module 4: Facts & Dates games**: Date Blitz, Timeline, Before or After and Number Match, with XP, levels, personal bests, a "tricky facts" system and a cheat sheet of 77 dates and 39 key numbers
 - **Progress tracking** (stored on the device), dark mode, works offline (service worker)
 
 No build step: plain HTML/CSS/JS.

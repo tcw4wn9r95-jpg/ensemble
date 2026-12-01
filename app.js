@@ -100,6 +100,17 @@
     [/^\/share$/, shareView, 'home'],
     [/^\/install$/, installView, 'home']
   ];
+  const GAMES = window.VEGamesInit ? window.VEGamesInit({ view, navbar, icon, esc, shuffle, toast, haptic, setCleanup: fn => { cleanup = fn; } }) : null;
+  if (GAMES) routes.push(...GAMES.routes);
+  function gamesCard() {
+    if (!GAMES) return '';
+    const g = GAMES.summary();
+    return `<a class="mod-card g-mod" href="#/games">
+      <div class="badge" style="background:linear-gradient(140deg,#8e7bff,#ef3340 60%,#f7c04a)">${icon('game')}</div>
+      <div class="body"><div class="k">Module 4 · Games</div><h3>Facts & Dates</h3>
+        <div class="sub" style="margin-top:0"><span>${g.events} dates · ${g.numbers} key numbers</span><span>Lvl ${g.level} · ${g.xp} XP</span></div>
+      </div>${icon('chev', 'chev')}</a>`;
+  }
   function router() {
     if (cleanup) { cleanup(); cleanup = null; }
     closeSheet();
@@ -153,6 +164,7 @@
 
       <div class="section-h"><h2>Exam modules</h2><a href="#/learn">See all</a></div>
       ${MODS.map(modCard).join('')}
+      ${gamesCard()}
 
       <div class="section-h"><h2>The exam at a glance</h2><a href="#/info">Details</a></div>
       <div class="card">
@@ -193,11 +205,13 @@
   function learn() {
     return `<div class="large-title"><div class="eyebrow">Theory</div><h1>Learn</h1><p>Three modules that match the official exam syllabus. Read the lessons, then test yourself.</p></div>
       ${MODS.map(modCard).join('')}
+      ${gamesCard()}
       <div class="card"><h3 style="font-size:17px;margin-bottom:8px">How to study</h3>
         <ol class="steps-mini">
           <li>Read a lesson (5–8 min) and review its key facts.</li>
           <li>Answer the lesson's "Check yourself" questions.</li>
           <li>Drill the module with flashcards and practice quizzes.</li>
+          <li>Nail the dates and numbers with the Facts & Dates games.</li>
           <li>Fix your mistakes, then take the full mock exam.</li>
         </ol></div>`;
   }
@@ -309,6 +323,7 @@
         <a class="tile" href="#/quiz/new"><div class="ti" style="background:linear-gradient(140deg,#8e7bff,#5b45e0)">${icon('target')}</div><b>Unseen questions</b><span>${ALLQ.length - answered} left</span></a>
         <a class="tile" href="#/quiz/tf"><div class="ti" style="background:linear-gradient(140deg,#4cd57a,#1fa651)">${icon('check')}</div><b>True or false</b><span>Rapid-fire statements</span></a>
       </div>
+      ${gamesCard()}
       <div class="section-h"><h2>By module</h2></div>
       <div class="list">
         ${MODS.map(m => { const st = modStats(m); return `<a class="row acc-${m.accent}" href="#/quiz/m-${m.id}">
